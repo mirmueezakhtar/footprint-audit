@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footprint Audit</title>
+<meta name="description" content="Check what strangers can see about you online, and get a list of what to fix first. Runs in the browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://gravatar.com https://*.gravatar.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+<main>
+  <header>
+    <svg class="radar" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="37"/><circle cx="60" cy="60" r="18"/><path class="sweep" d="M60 60V4A56 56 0 0 1 108.5 32Z"/><circle class="blip" cx="82" cy="38" r="3.5"/><circle class="blip two" cx="36" cy="74" r="3.5"/><circle class="blip three" cx="74" cy="86" r="3.5"/></svg>
+    <h1>What can a stranger find out about you?</h1>
+    <p>Check your own accounts in five minutes. You get a score and a list of what to fix first.</p>
+  </header>
+
+  <section class="card" id="start">
+    <h2>1. Your account</h2>
+    <form id="form">
+      <div class="two">
+        <label>User name<input id="user" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="the one you use most"></label>
+        <label>Email, if you like<input id="email" type="email" autocomplete="off"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="own" required><span>These are my own accounts, or the person asked me to check them.</span></label>
+      <button class="main" id="go">Start</button>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+    <p class="small">The user name goes to GitHub, and a hash of your email to Gravatar. Nothing else leaves this page and nothing is saved.</p>
+  </section>
+
+  <div id="rest" hidden>
+    <section class="card">
+      <h2>2. Found automatically</h2>
+      <ul class="auto" id="auto" aria-live="polite"></ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Look at yourself as a stranger</h2>
+      <p>Open these in a private window, where you are not signed in. A site may have no such account, or one that belongs to someone else.</p>
+      <div class="links" id="links"></div>
+      <h3>What could you see there?</h3>
+      <div class="points" id="details"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. How well are you locked?</h2>
+      <div class="points" id="defences"></div>
+      <p>Two more places to look: <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Have I Been Pwned</a> tells you if your email was in a known leak. The <a href="https://mirmueezakhtar.github.io/password-breach-checker/" target="_blank" rel="noopener">password breach checker</a> does the same for a password.</p>
+    </section>
+
+    <section class="card result" id="result">
+      <h2>5. Your result</h2>
+      <div class="scores">
+        <div class="score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="arc" id="arc-e" cx="60" cy="60" r="52" pathLength="100"/></svg><strong id="num-e">0</strong><span>Visible to strangers<b id="word-e"></b></span></div>
+        <div class="score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="arc good" id="arc-d" cx="60" cy="60" r="52" pathLength="100"/></svg><strong id="num-d">0</strong><span>Locked<b id="word-d"></b></span></div>
+      </div>
+      <h3>To do, most important first</h3>
+      <ol id="plan"></ol>
+      <button class="main" id="save" type="button">Save as text file</button>
+    </section>
+  </div>
+  <footer>Free and open source. <a href="https://github.com/mirmueezakhtar/footprint-audit">Code on GitHub</a></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
